@@ -1,0 +1,2 @@
+# Keep upstream notices byte-for-byte, including historical whitespace.
+vendor/opus-media-recorder/notices/*.txt -text -whitespace

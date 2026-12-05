@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Hermes — Discord Web Voice Messages",
+  "version": "0.1.23",
+  "description": "Send native voice messages (waveform bubbles) from Discord web, like on mobile. Replicates the approach of Vencord's VoiceMessages plugin (GPL-3.0).",
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*"],
+      "js": [
+        "vendor/opus-media-recorder/OpusMediaRecorder.umd.js",
+        "vendor/opus-media-recorder/encoderWorker.umd.js",
+        "ogg-remux.js",
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://discord.com/*"],
+      "js": ["content-bootstrap.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/opus-media-recorder/OggOpusEncoder.wasm"
+      ],
+      "matches": ["https://discord.com/*"]
+    }
+  ]
+}

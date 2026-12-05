@@ -1,0 +1,18 @@
+{
+  "name": "discord-web-voice-messages",
+  "version": "0.1.23",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test e2e/tests/*.test.mjs",
+    "e2e:login": "node e2e/cli.mjs login",
+    "e2e:send": "node e2e/cli.mjs e2e",
+    "e2e:discard": "node e2e/cli.mjs discard"
+  },
+  "devDependencies": {
+    "opus-media-recorder": "0.8.0",
+    "playwright-core": "1.62.1"
+  }
+}

@@ -1,0 +1,32 @@
+name: discord-web-voice-messages-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discord-web-voice-messages-node:
+    name: Discord voice messages (Node tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install system test dependencies
+        run: sudo apt-get update && sudo apt-get install --yes xvfb x11vnc
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Assemble and verify unpacked extension locally
+        run: npm run build
+      - name: Run Node tests
+        run: npm test
