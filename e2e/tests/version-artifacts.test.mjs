@@ -9,6 +9,10 @@ function readJson(name) {
   return JSON.parse(fs.readFileSync(path.join(appDir, name), "utf8"));
 }
 
+test("the unpacked extension uses the public project name", () => {
+  assert.equal(readJson("dist/manifest.json").name, "Discord Web Voice Messages");
+});
+
 test("extension version is synchronized across runtime and package artifacts", () => {
   const manifest = readJson("manifest.json");
   const packageJson = readJson("package.json");
