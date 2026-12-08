@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.24] - 2026-12-08
+
+- Remove the Hermes prefix from the extension name shown in Chrome.
+
 ## [0.1.23] - 2026-12-05
 
 - Replace the three composer icons with original geometric SVGs.

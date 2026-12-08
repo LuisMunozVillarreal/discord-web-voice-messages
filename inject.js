@@ -32,7 +32,7 @@
   "use strict";
 
   const CHANNEL = "hermes-vmsg";
-  const VERSION = "0.1.23";
+  const VERSION = "0.1.24";
   let extensionBaseUrl = "";
 
   console.log("[hermes-vmsg] v" + VERSION + " boot");
